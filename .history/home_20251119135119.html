@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matchless-Shopify</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="model.css">
+    <style>
+
+ .status{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 10px;
+      border-radius:8px;
+      font-size:14px;
+      background:rgba(2,6,23,0.03);
+      color:var(--text);
+    }
+    .dot {
+      width:10px;height:10px;border-radius:50%;
+      background:#ef4444; /* red by default */
+      box-shadow:0 0 6px rgba(0,0,0,0.05);
+    }
+    .dot.listening { background:#10b981; } /* green when listening */
+
+    .mic-btn {
+  font-size: 28px;
+  padding: 12px;
+  border-radius: 50%;
+  background: #f1f1f1;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+#stopBtn {
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+#stopBtn:hover {
+  background: #e60000;
+}
+
+#stopBtn:active {
+  background: #cc0000;
+  transform: scale(0.97);
+}
+
+#stopBtn.secondary {
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.2);
+}
+#statusText {
+  font-size: 16px;
+  font-weight: 500;
+  color: #555;
+  padding: 6px 12px;
+  background: #f1f1f1;
+  border-radius: 6px;
+  display: inline-block;
+  transition: 0.3s ease;
+}
+
+/* When listening (optional class toggle) */
+#statusText.listening {
+  color: white;
+  background: #28a745; /* green */
+}
+
+
+  
+    </style>
+
+
+    <!--  voice command -->
+    <!-- <div class="controls">
+      <div class="status" id="status">
+        <div class="dot" id="dot"></div>
+        <div id="statusText">Not listening</div>
+      </div>
+
+      <!-- <button id="startBtn">Start Listening</button> -->
+      <!-- <button id="startBtn" class="mic-btn">
+    🎤
+  </button>
+      <button id="stopBtn" class="secondary">Stop</button>
+    </div> --> -->
+   
+
+</head>
+
+<body>
+    <header id="header">
+        <div class="nav">
+                
+
+            <p style="margin-left: 20px; font-size: 24px; font-weight: 500; font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif; color: rgb(224, 77, 44); border-color:blueviolet;">Matchless-Shopify</p>
+            <div class="right-sec">
+                <a href="" class="tab">Home</a>
+                <a href="cart.html" class="tab">Cart</a>
+                <p style="margin-right: 20px; align-items: center; font-weight: 400;">CART ITEMS:<span id="cart-counter">0</span></p>
+            </div>
+        </div>
+    </header>
+
+    <h2 style="margin-left: 20px; margin-bottom: 30px; color:blueviolet ;">Welcome to the Matchless-shopify store </h2>
+
+    <h3 style="margin-left: 20px; margin-bottom: 30px;">Products</h3>
+
+<div class="products">
+        <div class="productCard">
+            <div class="img">
+                <img src=""  class="image" >
+            </div>
+            <div class="details">
+                <p class="description"></p>
+                <p class="price"></p>
+                <button class="add-cart">Add to Cart </button>
+            </div>
+        </div>
+
+
+        <div class="productCard">
+            <div class="img">
+                <img src=""id="itemImage" class="image">
+            </div>
+            <div class="details">
+                <p class="description"></p>
+                <p class="price"></p>
+                <button class="add-cart">Add to Cart</button>
+            </div>
+        </div>
+        
+        <div class="productCard">
+            <div class="img">
+                <img src="" id="itemImage" class="image">
+            </div>
+            <div class="details">
+                <p class="description"></p>
+                <p class="price"></p>
+                <button class="add-cart">Add to Cart</button>
+            </div>
+        </div>
+        <div class="productCard">
+            <div class="img">
+                <img src="" id="itemImage" class="image">
+            </div>
+            <div class="details">
+                <p class="description"></p>
+                <p class="price"></p>
+                <button class="add-cart">Add to Cart</button>
+            </div>
+        </div>
+        <div class="productCard">
+            <div class="img">
+                <img src="" id="itemImage" class="image">
+            </div>
+            <div class="details">
+                <p class="description"></p>
+                <p class="price"></p>
+                <button class="add-cart">Add to Cart</button>
+            </div>
+        </div>
+        <div class="productCard">
+            <div class="img">
+                <img src="" id="itemImage" class="image">
+            </div>
+            <div class="details">
+                <p class="description"></p>
+                <p class="price"></p>
+                <button class="add-cart">Add to Cart</button>
+            </div>
+        </div>
+        <div class="productCard">
+            <div class="img">
+                <img src="" id="itemImage" class="image">
+            </div>
+            <div class="details">
+                <p class="description"></p>
+                <p class="price"></p>
+                <button class="add-cart">Add to Cart</button>
+            </div>
+        </div>
+        <div class="productCard">
+            <div class="img">
+                <img src=""  id="itemImage" class="image">
+            </div>
+            <div class="details">
+                <p class="description"></p>
+                <p class="price"></p>
+                <button class="add-cart">Add to Cart</button>
+            </div>
+        </div>
+                <div class="productCard">
+            <div class="img">
+                <img src=""  class="image">
+            </div>
+            <div class="details">
+                <p class="description"></p>
+                <p class="price"></p>
+                <button class="add-cart">Add to Cart</button>
+            </div>
+        </div>
+                <div class="productCard">
+            <div class="img">
+                <img src=""  id="itemImage" class="image">
+            </div>
+            <div class="details">
+                <p class="description"></p>
+                <p class="price"></p>
+                <button class="add-cart">Add to Cart</button>
+            </div>
+        </div>
+</div>
+
+
+<!-- //----------------Model--------------------------------------- -->
+<div class="modalBg" id="modal">
+    
+    <div class="modalBox">
+
+        <span class="closeBtn" id="closeModal">&times;</span>
+
+        <!-- LEFT SIDE IMAGE -->
+        <div class="modalLeft">
+            <img id="modalImg">
+        </div>
+
+        <!-- RIGHT SIDE INFO -->
+        <div class="modalRight">
+            <h2 id="modalTitle">Item Title Here</h2>
+            <p id="modalDesc">This is a short description of the item.</p>
+            <h3 id="modalPrice">₹250</h3>
+        </div>
+
+    </div>
+</div>
+    <script src="home.js"></script> 
+
+
+  <script>
+    // Cross-browser SpeechRecognition
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const startBtn = document.getElementById('startBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    // const transcriptEl = document.getElementById('transcript');
+    const statusText = document.getElementById('statusText');
+    const dot = document.getElementById('dot');
+
+    if (!SpeechRecognition) {
+      statusText.textContent = 'Speech Recognition not supported in this browser';
+      startBtn.disabled = true;
+      stopBtn.disabled = true;
+    } else {
+      const recog = new SpeechRecognition();
+      recog.lang = 'en-US';
+      recog.interimResults = false;  // only final results
+      recog.maxAlternatives = 1;
+      recog.continuous = true;      // keep listening
+
+      function setListening(on) {
+        if (on) {
+          statusText.textContent = 'Listening...';
+          dot.classList.add('listening');
+        } else {
+          statusText.textContent = 'Not listening';
+          dot.classList.remove('listening');
+        }
+      }
+
+
+      // handle recognized speech
+      recog.addEventListener('result', (e) => {
+        const last = e.results[e.results.length - 1];
+        const text = last[0].transcript.trim().toLowerCase();
+     
+        handleCommand(text);
+      });
+
+      recog.addEventListener('start', () => setListening(true));
+      recog.addEventListener('end', () => setListening(false)); // when auto stops
+
+      recog.addEventListener('error', (ev) => {
+        console.error('SpeechRecognition error', ev);
+        statusText.textContent = 'Error: ' + (ev.error || 'unknown');
+      });
+
+      startBtn.addEventListener('click', () => {
+        try {
+          recog.start();
+        } catch (err) {
+          // start may throw if already started; ignore
+          console.warn(err);
+        }
+      });
+
+      stopBtn.addEventListener('click', () => {
+        recog.stop();
+      });
+
+      // map recognized text to actions
+      function handleCommand(text) {
+        // common synonyms
+        if (/^(stop|stop listening|pause)$/.test(text)) {
+          // stop listening
+          try { recog.stop(); } catch(e) {}
+          statusText.textContent = 'Stopped by user';
+          return;
+        }
+
+        if (/^(top|go to top|scroll to top)$/.test(text)) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+
+        if (/^(bottom|go to bottom|scroll to bottom)$/.test(text)) {
+          window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+          return;
+        }
+
+        // scroll down small/medium/large
+        if (/(scroll down|go down|down|move down)/.test(text)) {
+          // check intensity words
+          if (/(a little|small|slow)/.test(text)) {
+            scrollByPercent(10);
+          } else if (/(half|medium)/.test(text)) {
+            scrollByPercent(35);
+          } else if (/(a lot|more|big|fast|quick)/.test(text)) {
+            scrollByPercent(60);
+          } else {
+            scrollByPercent(30); // default
+          }
+          return;
+        }
+
+        // scroll up
+        if (/(scroll up|go up|up|move up)/.test(text)) {
+          if (/(a little|small|slow)/.test(text)) {
+            scrollByPercent(-10);
+          } else if (/(half|medium)/.test(text)) {
+            scrollByPercent(-35);
+          } else if (/(a lot|more|big|fast|quick)/.test(text)) {
+            scrollByPercent(-60);
+          } else {
+            scrollByPercent(-30);
+          }
+          return;
+        }
+
+        // optional: numeric "scroll down 50%"
+        const numericMatch = text.match(/scroll (down|up) (\d+)%?/);
+        if (numericMatch) {
+          const dir = numericMatch[1];
+          const pct = Math.min(100, Math.max(1, parseInt(numericMatch[2],10)));
+          const delta = Math.round((document.documentElement.scrollHeight - window.innerHeight) * (pct/100));
+          if (dir === 'down') {
+            window.scrollBy({ top: delta, behavior:'smooth' });
+          } else {
+            window.scrollBy({ top: -delta, behavior:'smooth' });
+          }
+          return;
+        }
+
+        // If we didn't match a command, give a small instruction
+        // (do not spam; show message)
+        statusText.textContent = 'Heard: "' + text + '". Say "scroll down" or "scroll up".';
+        setTimeout(()=> {
+          // revert status text back if still listening
+          if (dot.classList.contains('listening')) statusText.textContent = 'Listening...';
+        }, 2500);
+      }
+
+      function scrollByPercent(pct) {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const delta = Math.round(docHeight * (Math.abs(pct)/100)) * (pct>0?1:-1);
+        window.scrollBy({ top: delta, behavior: 'smooth' });
+      }
+    }
+  </script>
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
